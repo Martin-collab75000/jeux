@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>Nos jeux</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nos jeux">
+  <meta property="og:description" content="Des petits jeux éducatifs pour apprendre l'histoire et la géographie en s'amusant.">
+  <meta name="description" content="Des petits jeux éducatifs et gratuits pour apprendre l'histoire et la géographie en s'amusant. Un défi par jour dans chacun.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80,900&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #f4f1ea; color: #22242a; font-family: Nunito, system-ui, sans-serif; font-weight: 700; min-height: 100vh; -webkit-tap-highlight-color: transparent; }
+    main { max-width: 1040px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom)); }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    h1 { font-size: 2.2rem; line-height: 1; font-weight: 900; letter-spacing: -.02em; }
+    #bilan { font-size: 1rem; color: #555862; }
+    ul { list-style: none; padding: 0; display: grid; gap: 14px; }
+    .jeu { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 12px; min-height: 164px; padding: 20px; border-radius: 24px; text-decoration: none; transition: transform .15s; }
+    .jeu:hover { transform: translateY(-3px); } .jeu:active { transform: scale(.98); }
+    .jeu:focus-visible { outline: 4px solid #22242a; outline-offset: 4px; }
+    .jeu h2 { font-size: 2.15rem; line-height: 1; font-weight: 900; letter-spacing: -.025em; }
+    .jeu p { font-size: 1.05rem; line-height: 1.3; margin-top: 8px; }
+    .jeu .score { font-size: .95rem; margin-top: 10px; font-weight: 800; }
+    .jeu svg { width: 104px; height: 104px; }
+    footer { margin-top: 26px; font-size: .95rem; line-height: 1.45; color: #555862; }
+    footer p + p { margin-top: 4px; font-size: .85rem; }
+    @media (min-width: 760px) {
+      main { padding-top: 56px; } h1 { font-size: 3rem; }
+      ul { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+      .jeu { grid-template-columns: 1fr; grid-template-rows: 1fr auto; min-height: 380px; padding: 26px; align-items: end; }
+      .jeu svg { order: -1; width: 150px; height: 150px; align-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) { .jeu { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Nos jeux</h1><p id="bilan"></p></header>
+    <ul id="liste"></ul>
+    <footer>
+      <p>Des jeux éducatifs et gratuits pour apprendre l'histoire et la géographie en s'amusant.</p>
+      <p>© 2026 · Tous droits réservés</p>
+    </footer>
+  </main>
+  <script src="liste-jeux.js"></script>
+  <script>
+    function afficher() {
+      const d = new Date(), jour = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, "0")).join("-");
+      const essayer = (f, sinon) => { try { return f(); } catch (e) { return sinon; } };
+      const etats = JEUX.map((j) => {
+        const s = essayer(() => JSON.parse(localStorage.getItem(j.cle)), null);
+        return { score: s && j.score ? essayer(() => j.score(s), "") : "", fait: !!(s && j.fait && essayer(() => j.fait(s, jour), false)) };
+      });
+      const faits = etats.filter((e) => e.fait).length, total = JEUX.filter((j) => j.fait).length;
+      document.getElementById("bilan").textContent = faits === total ? "Tous les défis du jour sont faits, bravo !" : `Défis du jour : ${faits} sur ${total}`;
+      document.getElementById("liste").innerHTML = JEUX.map((j, i) => {
+        const infos = [etats[i].score, etats[i].fait ? "défi du jour fait ✓" : ""].filter(Boolean).join(" · ");
+        return `<li><a class="jeu" href="${j.lien}" style="background:${j.fond};color:${j.encre}">
+          <div><h2 style="font-family:'${j.police}',Nunito,sans-serif">${j.nom}</h2><p>${j.question}</p>${infos ? `<p class="score">${infos}</p>` : ""}</div>
+          <svg viewBox="0 0 100 100" aria-hidden="true">${j.dessin}</svg></a></li>`;
+      }).join("");
+    }
+    afficher();
+    window.addEventListener("pageshow", afficher); // scores à jour quand on revient d'un jeu
+  </script>
+</body>
+</html>

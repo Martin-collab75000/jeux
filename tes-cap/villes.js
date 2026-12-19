@@ -1,0 +1,37 @@
+/* Villes du jeu : [nom, pays, latitude, longitude, difficulté 0 à 2] */
+const VILLES = [
+  ["Paris", "France", 48.86, 2.35, 0], ["Londres", "Royaume-Uni", 51.51, -0.13, 0], ["Madrid", "Espagne", 40.42, -3.70, 0],
+  ["Rome", "Italie", 41.90, 12.50, 0], ["Berlin", "Allemagne", 52.52, 13.40, 0], ["Lisbonne", "Portugal", 38.72, -9.14, 0],
+  ["Athènes", "Grèce", 37.98, 23.73, 0], ["Moscou", "Russie", 55.76, 37.62, 0], ["Istanbul", "Turquie", 41.01, 28.98, 0],
+  ["Le Caire", "Égypte", 30.04, 31.24, 0], ["Alger", "Algérie", 36.75, 3.06, 0], ["Tunis", "Tunisie", 36.81, 10.18, 0],
+  ["Marrakech", "Maroc", 31.63, -8.00, 0], ["Dakar", "Sénégal", 14.72, -17.47, 0], ["Le Cap", "Afrique du Sud", -33.92, 18.42, 0],
+  ["New York", "États-Unis", 40.71, -74.01, 0], ["Los Angeles", "États-Unis", 34.05, -118.24, 0], ["Miami", "États-Unis", 25.76, -80.19, 0],
+  ["Montréal", "Canada", 45.50, -73.57, 0], ["Mexico", "Mexique", 19.43, -99.13, 0], ["Rio de Janeiro", "Brésil", -22.91, -43.17, 0],
+  ["Buenos Aires", "Argentine", -34.60, -58.38, 0], ["Dubaï", "Émirats arabes unis", 25.20, 55.27, 0], ["New Delhi", "Inde", 28.61, 77.21, 0],
+  ["Pékin", "Chine", 39.90, 116.40, 0], ["Tokyo", "Japon", 35.68, 139.69, 0], ["Sydney", "Australie", -33.87, 151.21, 0],
+  ["Bruxelles", "Belgique", 50.85, 4.35, 0], ["Stockholm", "Suède", 59.33, 18.07, 0], ["Bangkok", "Thaïlande", 13.76, 100.50, 0],
+
+  ["Dublin", "Irlande", 53.35, -6.26, 1], ["Oslo", "Norvège", 59.91, 10.75, 1], ["Helsinki", "Finlande", 60.17, 24.94, 1],
+  ["Copenhague", "Danemark", 55.68, 12.57, 1], ["Varsovie", "Pologne", 52.23, 21.01, 1], ["Vienne", "Autriche", 48.21, 16.37, 1],
+  ["Prague", "Tchéquie", 50.08, 14.44, 1], ["Budapest", "Hongrie", 47.50, 19.04, 1], ["Kiev", "Ukraine", 50.45, 30.52, 1],
+  ["Reykjavik", "Islande", 64.15, -21.94, 1], ["Nairobi", "Kenya", -1.29, 36.82, 1], ["Abidjan", "Côte d'Ivoire", 5.36, -4.01, 1],
+  ["Lagos", "Nigeria", 6.52, 3.38, 1], ["Kinshasa", "Rép. dém. du Congo", -4.32, 15.31, 1], ["Antananarivo", "Madagascar", -18.88, 47.51, 1],
+  ["Bamako", "Mali", 12.64, -8.00, 1], ["Beyrouth", "Liban", 33.89, 35.50, 1], ["Téhéran", "Iran", 35.69, 51.39, 1],
+  ["Bagdad", "Irak", 33.31, 44.37, 1], ["Bombay", "Inde", 19.08, 72.88, 1], ["Shanghai", "Chine", 31.23, 121.47, 1],
+  ["Séoul", "Corée du Sud", 37.57, 126.98, 1], ["Singapour", "Singapour", 1.35, 103.82, 1], ["Jakarta", "Indonésie", -6.21, 106.85, 1],
+  ["Manille", "Philippines", 14.60, 120.98, 1], ["Hanoï", "Vietnam", 21.03, 105.85, 1], ["San Francisco", "États-Unis", 37.77, -122.42, 1],
+  ["Chicago", "États-Unis", 41.88, -87.63, 1], ["La Nouvelle-Orléans", "États-Unis", 29.95, -90.07, 1], ["Vancouver", "Canada", 49.28, -123.12, 1],
+  ["La Havane", "Cuba", 23.11, -82.37, 1], ["Lima", "Pérou", -12.05, -77.04, 1], ["Bogota", "Colombie", 4.71, -74.07, 1],
+  ["Santiago", "Chili", -33.45, -70.67, 1], ["Perth", "Australie", -31.95, 115.86, 1], ["Fort-de-France", "Martinique", 14.60, -61.07, 1],
+  ["Saint-Denis", "La Réunion", -20.88, 55.45, 1],
+
+  ["Sofia", "Bulgarie", 42.70, 23.32, 2], ["Bucarest", "Roumanie", 44.43, 26.10, 2], ["Riga", "Lettonie", 56.95, 24.11, 2],
+  ["Tbilissi", "Géorgie", 41.72, 44.79, 2], ["Tachkent", "Ouzbékistan", 41.30, 69.24, 2], ["Kaboul", "Afghanistan", 34.53, 69.17, 2],
+  ["Katmandou", "Népal", 27.72, 85.32, 2], ["Colombo", "Sri Lanka", 6.93, 79.86, 2], ["Oulan-Bator", "Mongolie", 47.89, 106.91, 2],
+  ["Phnom Penh", "Cambodge", 11.56, 104.92, 2], ["Darwin", "Australie", -12.46, 130.84, 2], ["Addis-Abeba", "Éthiopie", 9.03, 38.74, 2],
+  ["Khartoum", "Soudan", 15.50, 32.56, 2], ["Luanda", "Angola", -8.84, 13.23, 2], ["Maputo", "Mozambique", -25.97, 32.57, 2],
+  ["Windhoek", "Namibie", -22.56, 17.08, 2], ["N'Djamena", "Tchad", 12.13, 15.06, 2], ["Nouakchott", "Mauritanie", 18.08, -15.98, 2],
+  ["Quito", "Équateur", -0.18, -78.47, 2], ["La Paz", "Bolivie", -16.49, -68.12, 2], ["Montevideo", "Uruguay", -34.90, -56.16, 2],
+  ["Caracas", "Venezuela", 10.48, -66.90, 2], ["Cayenne", "Guyane", 4.94, -52.33, 2], ["Panama", "Panama", 8.98, -79.52, 2],
+  ["Nuuk", "Groenland", 64.18, -51.74, 2], ["Vladivostok", "Russie", 43.12, 131.89, 2], ["Mascate", "Oman", 23.59, 58.41, 2]
+].map(([nom, pays, lat, lng, rang]) => ({ nom, pays, lat, lng, rang }));

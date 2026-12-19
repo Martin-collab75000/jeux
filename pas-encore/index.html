@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1440">
+  <title>Pas encore !</title>
+  <meta name="description" content="Tu voyages dans le temps. On te parle d'un événement : déjà arrivé, ou pas encore ?">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231b1440'/><circle cx='32' cy='32' r='19' fill='none' stroke='%23ffd166' stroke-width='6'/><path d='M32 20v13l9 6' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="decor" aria-hidden="true"></div>
+  <canvas id="tunnel" aria-hidden="true"></canvas>
+  <main id="jeu"></main>
+  <div id="annonce" class="invisible" role="status" aria-live="polite"></div>
+
+  <!-- Événements partagés avec Repères -->
+  <script src="../data/brevet.js"></script>
+  <script src="../data/sciences.js"></script>
+  <script src="../data/explorateurs.js"></script>
+  <script src="../data/arts.js"></script>
+  <script src="../data/litterature.js"></script>
+  <script src="../data/musique.js"></script>
+  <script src="../data/cinema.js"></script>
+  <script src="../data/jeux-video.js"></script>
+  <script src="../data/monuments.js"></script>
+  <script src="../data/sport.js"></script>
+  <script src="../data/cuisine.js"></script>
+  <script src="../data/plantes.js"></script>
+  <script src="../data/catalogue.js"></script>
+  <script src="decor.js"></script>
+  <script src="jeu.js"></script>
+</body>
+</html>

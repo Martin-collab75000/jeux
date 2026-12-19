@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#58cc02">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Repères">
+  <title>Repères — Qui ? Où ? Quand ?</title>
+  <meta name="description" content="Le jeu de culture générale sur carte : retrouve qui, où et quand pour les grands événements de l'histoire, des arts, du sport et des sciences.">
+  <!-- Aperçu du lien quand on le partage (WhatsApp, Messenger…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Repères — Qui ? Où ? Quand ?">
+  <meta property="og:description" content="Retrouve le personnage, le lieu et la date des grands événements, sur une carte du monde. Viens me battre au classement !">
+  <!-- Après la mise en ligne : mettre ici l'adresse complète (https://…/icones/apercu-partage.jpg), WhatsApp en a besoin -->
+  <meta property="og:image" content="https://martin-collab75000.github.io/jeux/icones/apercu-partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="btn-home" class="topbar-logo" type="button" aria-label="Accueil">🌍 Repères</button>
+    <div id="topbar-score" class="topbar-score" hidden></div>
+  </header>
+
+  <main id="app" class="app"><p class="chargement">🌍<br>Chargement…</p></main>
+
+  <script src="lib/leaflet.js"></script>
+  <script src="data/config-en-ligne.js"></script>
+  <script src="data/fond-carte.js"></script>
+  <script src="data/brevet.js"></script>
+  <script src="data/sciences.js"></script>
+  <script src="data/explorateurs.js"></script>
+  <script src="data/arts.js"></script>
+  <script src="data/litterature.js"></script>
+  <script src="data/musique.js"></script>
+  <script src="data/cinema.js"></script>
+  <script src="data/jeux-video.js"></script>
+  <script src="data/monuments.js"></script>
+  <script src="data/sport.js"></script>
+  <script src="data/cuisine.js"></script>
+  <script src="data/plantes.js"></script>
+  <script src="data/catalogue.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Application installable : le service worker ne fonctionne qu'une fois le jeu en ligne (http/https)
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

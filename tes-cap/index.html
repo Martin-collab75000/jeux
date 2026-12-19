@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffcc00">
+  <title>T'es cap ?</title>
+  <meta name="description" content="Une ville, une boussole, pas de carte. Oriente l'avion et décolle : jusqu'où iras-tu ?">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ffcc00'/><path d='M32 8l5 18 19 12v6l-19-6-1 11 6 5v4l-10-3-10 3v-4l6-5-1-11-19 6v-6l19-12z' fill='%2317181c'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="carte" aria-hidden="true"></canvas>
+  <main id="jeu"></main>
+  <div id="annonce" class="invisible" role="status" aria-live="polite"></div>
+  <script src="../data/fond-carte.js"></script>
+  <script src="villes.js"></script>
+  <script src="carte.js"></script>
+  <script src="jeu.js"></script>
+</body>
+</html>
